@@ -2,7 +2,8 @@ import json
 import os
 import tempfile
 from flask import Flask, request, send_file, jsonify
-
+sys.path.insert(0, os.path.dirname(__file__))
+from fill_form import fill_mgu_form  # теперь найдёт
 app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # поднимаемся на уровень выше
@@ -16,7 +17,7 @@ def index():
 
 @app.route("/generate", methods=["POST"])
 def generate():
-    from fill_form import fill_mgu_form
+    
     data = request.get_json()
     if not data:
         return jsonify({"error": "No data"}), 400
