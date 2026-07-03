@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заявление в МГУ — Лингвистика | 莫斯科大学入学申请表 — 语言学</title>
+<style>
+  :root {
+    --blue: #003087;
+    --gold: #C9A84C;
+    --light: #F5F7FA;
+    --white: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --border: #D1D5DB;
+    --error: #DC2626;
+    --success: #16A34A;
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--blue);
+    color: white;
+    padding: 20px 0;
+    border-bottom: 4px solid var(--gold);
+  }
+  header .inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .mgu-emblem {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--blue);
+    letter-spacing: -1px;
+  }
+  header h1 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  header p {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-top: 2px;
+  }
+
+  .progress-bar {
+    background: rgba(255,255,255,0.15);
+    height: 4px;
+    margin-top: 16px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: var(--gold);
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 14%;
+  }
+
+  main {
+    max-width: 860px;
+    margin: 32px auto;
+    padding: 0 24px 80px;
+  }
+
+  .step {
+    display: none;
+  }
+  .step.active {
+    display: block;
+  }
+
+  .step-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .step-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .field-group {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 0;
+  }
+  .field-group.cols-2 { grid-template-columns: 1fr 1fr; }
+  .field-group.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  label .req {
+    color: var(--error);
+    margin-left: 2px;
+  }
+  label .hint {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+    display: block;
+    margin-top: 2px;
+  }
+  label .cn {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    transition: border-color 0.15s;
+    background: white;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0,48,135,0.1);
+  }
+  textarea { resize: vertical; min-height: 64px; }
+
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .radio-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .radio-chip input[type="radio"] { display: none; }
+  .radio-chip:hover { border-color: var(--blue); }
+  .radio-chip.selected {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: white;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 32px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+  }
+  .btn-primary:hover { background: #00216e; }
+  .btn-secondary {
+    background: var(--light);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { background: var(--border); }
+  .btn-gold {
+    background: var(--gold);
+    color: white;
+    font-size: 16px;
+    padding: 14px 32px;
+  }
+  .btn-gold:hover { background: #b8933e; }
+
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .step-dot.done { background: var(--gold); }
+  .step-dot.active { background: var(--blue); width: 24px; border-radius: 4px; }
+
+  .info-box {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #1D4ED8;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  #download-area {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .success-icon {
+    width: 72px;
+    height: 72px;
+    background: #D1FAE5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 36px;
+  }
+  #download-area h2 { color: var(--blue); font-size: 24px; margin-bottom: 10px; }
+  #download-area p { color: var(--muted); margin-bottom: 28px; }
+
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner {
+    background: white;
+    border-radius: 12px;
+    padding: 32px 48px;
+    text-align: center;
+  }
+  .spinner-ring {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #E5E7EB;
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 600px) {
+    .field-group.cols-2,
+    .field-group.cols-3 { grid-template-columns: 1fr; }
+    .card { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="mgu-emblem">МГУ</div>
+    <div>
+      <h1>Заявление о поступлении в МГУ им. М.В. Ломоносова<span class="cn"> | 莫斯科大学入学申请表</span></h1>
+      <p>Факультет иностранных языков и регионоведения — Лингвистика (бакалавриат, очная, контракт)<span class="cn"> | 外语与地区研究学院 — 语言学（学士，全日制，合同制）</span></p>
+    </div>
+  </div>
+  <div style="max-width:860px;margin:0 auto;padding:0 24px;">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  </div>
+</header>
+
+<main>
+
+<div class="step active" id="step-1">
+  <div class="step-label">Шаг 1 из 7 <span class="cn">| 第1步，共7步</span></div>
+  <div class="step-title">Личные данные<span class="cn"> | 个人信息</span></div>
+
+  <div class="card">
+    <div class="card-title">ФИО<span class="cn"> | 姓名</span></div>
+    <div class="field-group">
+      <div class="field">
+        <label>Фамилия <span class="req">*</span><span class="cn"> | 姓</span></label>
+        <input type="text" id="familia" placeholder="ИВАНОВА" required>
+      </div>
+      <div class="field">
+        <label>Имя <span class="req">*</span><span class="cn"> | 名</span></label>
+        <input type="text" id="imya" placeholder="НАТАЛЬЯ" required>
+      </div>
+      <div class="field">
+        <label>Отчество<span class="cn"> | 父名（中间名）</span></label>
+        <input type="text" id="otchestvo" placeholder="СЕРГЕЕВНА">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Дата рождения и пол<span class="cn"> | 出生日期和性别</span></div>
+    <div class="field-group cols-3">
+      <div class="field">
+        <label>Число <span class="req">*</span><span class="cn"> | 日</span></label>
+        <input type="text" id="birth_day" placeholder="15" maxlength="2">
+      </div>
+      <div class="field">
+        <label>Месяц <span class="req">*</span><span class="cn"> | 月</span></label>
+        <input type="text" id="birth_month" placeholder="03" maxlength="2">
+      </div>
+      <div class="field">
+        <label>Год <span class="req">*</span><span class="cn"> | 年</span></label>
+        <input type="text" id="birth_year" placeholder="2003" maxlength="4">
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field">
+      <label>Пол <span class="req">*</span><span class="cn"> | 性别</span></label>
+      <div class="radio-group">
+        <label class="radio-chip" onclick="selectRadio(this,'pol','1')">
+          <input type="radio" name="pol" value="1"> Мужской
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'pol','2')">
+          <input type="radio" name="pol" value="2"> Женский
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Гражданство<span class="cn"> | 国籍</span></div>
+    <div class="field">
+      <div class="radio-group">
+        <label class="radio-chip selected" onclick="selectRadio(this,'grazhdanstvo','1')">
+          <input type="radio" name="grazhdanstvo" value="1" checked> Гражданство РФ
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'grazhdanstvo','2')">
+          <input type="radio" name="grazhdanstvo" value="2"> Иностранное государство
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'grazhdanstvo','3')">
+          <input type="radio" name="grazhdanstvo" value="3"> Отсутствует
+        </label>
+      </div>
+    </div>
+    <div id="strana-block" style="display:none;margin-top:12px">
+      <div class="field">
+        <label>Укажите страну<span class="cn"> | 请填写国家</span></label>
+        <input type="text" id="strana_grazhdanstva" placeholder="Например: Казахстан">
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <div class="step-indicator">
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div><div class="step-dot"></div>
+      <div class="step-dot"></div><div class="step-dot"></div>
+      <div class="step-dot"></div><div class="step-dot"></div>
+    </div>
+    <button class="btn btn-primary" onclick="goStep(2)">Далее →</button>
+  </div>
+</div>
+
+<div class="step" id="step-2">
+  <div class="step-label">Шаг 2 из 7 <span class="cn">| 第2步，共7步</span></div>
+  <div class="step-title">Документ, удостоверяющий личность<span class="cn"> | 身份证件</span></div>
+
+  <div class="card">
+    <div class="card-title">Вид документа<span class="cn"> | 证件种类</span></div>
+    <div class="field">
+      <div class="radio-group">
+        <label class="radio-chip" onclick="selectRadio(this,'vid_dok','1')">
+          <input type="radio" name="vid_dok" value="1"> Вид на жительство
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'vid_dok','2')">
+          <input type="radio" name="vid_dok" value="2"> Загранпаспорт РФ
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'vid_dok','3')">
+          <input type="radio" name="vid_dok" value="3"> Удостоверение личности
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'vid_dok','4')">
+          <input type="radio" name="vid_dok" value="4"> Свидетельство о рождении
+        </label>
+        <label class="radio-chip selected" onclick="selectRadio(this,'vid_dok','5')">
+          <input type="radio" name="vid_dok" value="5" checked> Паспорт РФ
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'vid_dok','7')">
+          <input type="radio" name="vid_dok" value="7"> Паспорт другого государства
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'vid_dok','8')">
+          <input type="radio" name="vid_dok" value="8"> Удостоверение лица без гражданства
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'vid_dok','9')">
+          <input type="radio" name="vid_dok" value="9"> Удостоверение другого государства
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Реквизиты документа<span class="cn"> | 证件详细信息</span></div>
+    <div class="field-group">
+      <div class="field">
+        <label>Серия и номер <span class="req">*</span><span class="cn"> | 系列和号码</span>
+          <span class="hint">Например: 4521 123456</span>
+        </label>
+        <input type="text" id="pasport_seriya_nomer" placeholder="4521 123456">
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field-group cols-3">
+      <div class="field">
+        <label>Дата выдачи — число<span class="cn"> | 签发日期（日）</span></label>
+        <input type="text" id="pasport_day" placeholder="10" maxlength="2">
+      </div>
+      <div class="field">
+        <label>Месяц<span class="cn"> | 月</span></label>
+        <input type="text" id="pasport_month" placeholder="09" maxlength="2">
+      </div>
+      <div class="field">
+        <label>Год<span class="cn"> | 年</span></label>
+        <input type="text" id="pasport_year" placeholder="2019" maxlength="4">
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field-group">
+      <div class="field">
+        <label>Кем выдан<span class="cn"> | 签发机关</span></label>
+        <textarea id="kem_vydan" placeholder="УФМС России по г. Москве по Центральному р-ну"></textarea>
+      </div>
+      <div class="field">
+        <label>Код подразделения<span class="cn"> | 部门代码</span>
+          <span class="hint">Например: 770-001</span>
+        </label>
+        <input type="text" id="kod_podrazd" placeholder="770-001">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Место рождения<span class="cn"> | 出生地</span></div>
+    <div class="field">
+      <textarea id="mesto_rozhd" placeholder="г. Москва"></textarea>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn btn-secondary" onclick="goStep(1)">← Назад</button>
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot active"></div>
+      <div class="step-dot"></div><div class="step-dot"></div>
+      <div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+    </div>
+    <button class="btn btn-primary" onclick="goStep(3)">Далее →</button>
+  </div>
+</div>
+
+<div class="step" id="step-3">
+  <div class="step-label">Шаг 3 из 7 <span class="cn">| 第3步，共7步</span></div>
+  <div class="step-title">Адрес<span class="cn"> | 地址</span></div>
+
+  <div class="card">
+    <div class="card-title">Адрес постоянного проживания (по паспорту)<span class="cn"> | 常住地址（按护照）</span></div>
+    <div class="field-group cols-2">
+      <div class="field">
+        <label>Страна<span class="cn"> | 国家</span></label>
+        <input type="text" id="adres_strana" value="Россия">
+      </div>
+      <div class="field">
+        <label>Субъект РФ / регион<span class="cn"> | 俄罗斯联邦主体/地区</span></label>
+        <input type="text" id="adres_subject" placeholder="г. Москва">
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field-group">
+      <div class="field">
+        <label>Тип населённого пункта<span class="cn"> | 居民点类型</span></label>
+        <select id="tip_np">
+          <option value="1">Город федерального значения (РФ)</option>
+          <option value="2">Центр субъекта федерации (РФ)</option>
+          <option value="3" selected>Город</option>
+          <option value="4">Населённый пункт городского типа</option>
+          <option value="5">Населённый пункт сельского типа</option>
+        </select>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field-group cols-2">
+      <div class="field">
+        <label>Почтовый индекс<span class="cn"> | 邮政编码</span></label>
+        <input type="text" id="adres_index" placeholder="119991" maxlength="6">
+      </div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>Адрес (улица, дом, квартира)<span class="cn"> | 地址（街道、楼号、公寓号）</span></label>
+      <textarea id="adres_ulitsa" placeholder="ул. Ленинские Горы, д. 1, кв. 1"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Адрес фактического проживания <span style="color:var(--muted);font-weight:400;font-size:12px;">(если отличается от паспортного)</span><span class="cn"> | 实际居住地址（如与护照地址不同）</span></div>
+    <div class="field-group cols-2">
+      <div class="field">
+        <label>Страна<span class="cn"> | 国家</span></label>
+        <input type="text" id="fact_strana" value="Россия">
+      </div>
+      <div class="field">
+        <label>Субъект РФ / регион<span class="cn"> | 地区</span></label>
+        <input type="text" id="fact_subject" placeholder="г. Москва">
+      </div>
+    </div>
+    <div class="field-group cols-2" style="margin-top:12px">
+      <div class="field">
+        <label>Почтовый индекс<span class="cn"> | 邮政编码</span></label>
+        <input type="text" id="fact_index" placeholder="119991" maxlength="6">
+      </div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>Адрес<span class="cn"> | 地址</span></label>
+      <textarea id="fact_ulitsa" placeholder="ул. Ленинские Горы, д. 1, кв. 1"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Контакты<span class="cn"> | 联系方式</span></div>
+    <div class="field-group cols-2">
+      <div class="field">
+        <label>Телефон <span class="cn"> | 电话</span> <span class="hint">С кодом города</span></label>
+        <input type="tel" id="telefon" placeholder="+7 999 123-45-67">
+      </div>
+      <div class="field">
+        <label>E-mail<span class="cn"> | 电子邮箱</span></label>
+        <input type="email" id="email" placeholder="example@mail.ru">
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field-group cols-2">
+      <div class="field">
+        <label>СНИЛС <span class="cn"> | 个人保险账户号(SNILS)</span> <span class="hint">При наличии</span></label>
+        <input type="text" id="snils" placeholder="123-456-789 01">
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn btn-secondary" onclick="goStep(2)">← Назад</button>
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot active"></div><div class="step-dot"></div>
+      <div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+    </div>
+    <button class="btn btn-primary" onclick="goStep(4)">Далее →</button>
+  </div>
+</div>
+
+<div class="step" id="step-4">
+  <div class="step-label">Шаг 4 из 7 <span class="cn">| 第4步，共7步</span></div>
+  <div class="step-title">Сведения об образовании<span class="cn"> | 教育信息</span></div>
+
+  <div class="card">
+    <div class="card-title">Документ об образовании<span class="cn"> | 学历证件</span></div>
+    <div class="field">
+      <label>Принадлежность документа<span class="cn"> | 证件归属</span></label>
+      <div class="radio-group">
+        <label class="radio-chip selected" onclick="selectRadio(this,'dok_obr_vid','1')">
+          <input type="radio" name="dok_obr_vid" value="1" checked> Российский образец
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'dok_obr_vid','2')">
+          <input type="radio" name="dok_obr_vid" value="2"> Иностранное государство
+        </label>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field">
+      <label>Тип документа<span class="cn"> | 证件类型</span></label>
+      <div class="radio-group">
+        <label class="radio-chip" onclick="selectRadio(this,'dok_obr_tip','6')">
+          <input type="radio" name="dok_obr_tip" value="6"> Аттестат (полное среднее)
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'dok_obr_tip','200')">
+          <input type="radio" name="dok_obr_tip" value="200"> Справка об окончании школы
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'dok_obr_tip','3')">
+          <input type="radio" name="dok_obr_tip" value="3"> Диплом бакалавра
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'dok_obr_tip','2')">
+          <input type="radio" name="dok_obr_tip" value="2"> Диплом магистра
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'dok_obr_tip','1')">
+          <input type="radio" name="dok_obr_tip" value="1"> Диплом специалиста
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'dok_obr_tip','4')">
+          <input type="radio" name="dok_obr_tip" value="4"> Диплом СПО
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Реквизиты документа об образовании<span class="cn"> | 学历证件详细信息</span></div>
+    <div class="field-group cols-2">
+      <div class="field">
+        <label>Серия<span class="cn"> | 系列</span></label>
+        <input type="text" id="obr_seriya" placeholder="АА">
+      </div>
+      <div class="field">
+        <label>Номер<span class="cn"> | 号码</span></label>
+        <input type="text" id="obr_nomer" placeholder="123456">
+      </div>
+    </div>
+    <div class="field-group cols-2" style="margin-top:12px">
+      <div class="field">
+        <label>Регистрационный номер <span class="cn"> | 登记号</span> <span class="hint">При наличии</span></label>
+        <input type="text" id="obr_reg_nomer">
+      </div>
+      <div class="field">
+        <label>КОД<span class="cn"> | 代码</span></label>
+        <input type="text" id="obr_kod">
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field-group cols-2">
+      <div class="field">
+        <label>Год окончания<span class="cn"> | 毕业年份</span></label>
+        <input type="text" id="obr_god" placeholder="2021" maxlength="4">
+      </div>
+      <div class="field">
+        <label>Страна выдачи<span class="cn"> | 签发国家</span></label>
+        <input type="text" id="obr_strana" value="Россия">
+      </div>
+    </div>
+    <div class="field-group cols-3" style="margin-top:12px">
+      <div class="field">
+        <label>Дата выдачи — число<span class="cn"> | 签发日期（日）</span></label>
+        <input type="text" id="obr_day" placeholder="20" maxlength="2">
+      </div>
+      <div class="field">
+        <label>Месяц<span class="cn"> | 月</span></label>
+        <input type="text" id="obr_month" placeholder="06" maxlength="2">
+      </div>
+      <div class="field">
+        <label>Год<span class="cn"> | 年</span></label>
+        <input type="text" id="obr_year" placeholder="2021" maxlength="4">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Образовательная организация<span class="cn"> | 教育机构</span></div>
+    <div class="field">
+      <label>Тип организации<span class="cn"> | 机构类型</span></label>
+      <select id="obr_tip_org">
+        <option value="1">Дневная средняя школа</option>
+        <option value="2">Вечерняя (сменная) общеобразовательная организация</option>
+        <option value="3">Среднее специальное учебное заведение, в т.ч. техникум</option>
+        <option value="4">ПТУ, дающее среднее образование</option>
+        <option value="5">СУНЦ МГУ</option>
+        <option value="6">Университетская гимназия МГУ №3</option>
+        <option value="7">Другая общеобразовательная организация</option>
+        <option value="8">Другая профессиональная образовательная организация</option>
+        <option value="10">Образовательная организация высшего образования</option>
+      </select>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>Место окончания (код)<span class="cn"> | 毕业地点（代码）</span>
+        <span class="hint">Москва-1; Московская обл.-2; Сельская МО-3; Другой город РФ-4; Сельская РФ-5; За рубежом-6</span>
+      </label>
+      <select id="obr_mesto_kod">
+        <option value="1">1 — Москва</option>
+        <option value="2">2 — Город Московской области</option>
+        <option value="3">3 — Сельская местность Московской области</option>
+        <option value="4">4 — Другой город РФ</option>
+        <option value="5">5 — Другая сельская местность РФ</option>
+        <option value="6">6 — За рубежом</option>
+      </select>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>Полное наименование организации<span class="cn"> | 机构全称</span></label>
+      <textarea id="obr_naim_org" placeholder="ГБОУ Школа № 1234 г. Москвы"></textarea>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn btn-secondary" onclick="goStep(3)">← Назад</button>
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot done"></div><div class="step-dot active"></div>
+      <div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+    </div>
+    <button class="btn btn-primary" onclick="goStep(5)">Далее →</button>
+  </div>
+</div>
+
+<div class="step" id="step-5">
+  <div class="step-label">Шаг 5 из 7 <span class="cn">| 第5步，共7步</span></div>
+  <div class="step-title">Индивидуальные достижения<span class="cn"> | 个人成就</span></div>
+
+  <div class="card">
+    <div class="card-title">а) Статус чемпиона / ГТО<span class="cn"> | a）冠军身份 / 体育等级（ГТО）</span></div>
+    <div class="info-box">Статус чемпиона Олимпийских игр, Паралимпийских игр, Сурдлимпийских игр; наличие золотого знака ГТО и т.д.</div>
+    <div class="field">
+      <div class="radio-group">
+        <label class="radio-chip selected" onclick="selectRadio(this,'dostizhenie_a','0')">
+          <input type="radio" name="dostizhenie_a" value="0" checked> Отсутствует
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'dostizhenie_a','1')">
+          <input type="radio" name="dostizhenie_a" value="1"> Имеется
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">б) Аттестат с отличием / серебряная медаль<span class="cn"> | b）优秀证书 / 银质奖章</span></div>
+    <div class="field">
+      <div class="radio-group">
+        <label class="radio-chip selected" onclick="selectRadio(this,'dostizhenie_b','0')">
+          <input type="radio" name="dostizhenie_b" value="0" checked> Отсутствует
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'dostizhenie_b','1')">
+          <input type="radio" name="dostizhenie_b" value="1"> Имеется
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">в) Итоговое сочинение<span class="cn"> | c）毕业作文</span></div>
+    <div class="field">
+      <div class="radio-group">
+        <label class="radio-chip selected" onclick="selectRadio(this,'dostizhenie_v','0')">
+          <input type="radio" name="dostizhenie_v" value="0" checked> Отсутствует
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'dostizhenie_v','1')">
+          <input type="radio" name="dostizhenie_v" value="1"> Имеется
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">9. Специальные условия (ОВЗ / инвалидность)<span class="cn"> | 9. 特殊条件（残疾人士）</span></div>
+    <div class="field">
+      <div class="radio-group">
+        <label class="radio-chip selected" onclick="selectRadio(this,'spec_usloviya','0');document.getElementById('spec-text-block').style.display='none'">
+          <input type="radio" name="spec_usloviya" value="0" checked> Отсутствуют
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'spec_usloviya','1');document.getElementById('spec-text-block').style.display='block'">
+          <input type="radio" name="spec_usloviya" value="1"> Имеются
+        </label>
+      </div>
+    </div>
+    <div id="spec-text-block" style="display:none;margin-top:12px">
+      <div class="field">
+        <label>Опишите условия (вид документа, дата выдачи, серия и номер)<span class="cn"> | 请描述具体情况（证件类型、签发日期、系列和号码）</span></label>
+        <textarea id="spec_usloviya_text" placeholder="Справка об инвалидности серии ВВ № 123456, выдана 01.01.2020"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn btn-secondary" onclick="goStep(4)">← Назад</button>
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot active"></div><div class="step-dot"></div><div class="step-dot"></div>
+    </div>
+    <button class="btn btn-primary" onclick="goStep(6)">Далее →</button>
+  </div>
+</div>
+
+<div class="step" id="step-6">
+  <div class="step-label">Шаг 6 из 7 <span class="cn">| 第6步，共7步</span></div>
+  <div class="step-title">Прочие сведения<span class="cn"> | 其他信息</span></div>
+
+  <div class="card">
+    <div class="card-title">Иностранный язык<span class="cn"> | 外语</span></div>
+    <div class="field">
+      <label>Язык для вступительного испытания<span class="cn"> | 入学考试语言</span></label>
+      <input type="text" id="inostrannyj_yazyk" placeholder="Английский">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Аккаунт Zoom<span class="cn"> | Zoom账号</span></div>
+    <div class="info-box">Для прохождения вступительного испытания (собеседования) необходимо быть зарегистрированным в Zoom.</div>
+    <div class="field">
+      <label>Логин в Zoom (e-mail)<span class="cn"> | Zoom登录邮箱</span></label>
+      <input type="email" id="zoom_login" placeholder="example@mail.ru">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Выпускник ИРЯиК 2024<span class="cn"> | 2024年俄语与文化学院毕业生</span></div>
+    <div class="field">
+      <div class="radio-group">
+        <label class="radio-chip selected" onclick="selectRadio(this,'iryak','0')">
+          <input type="radio" name="iryak" value="0" checked> Нет
+        </label>
+        <label class="radio-chip" onclick="selectRadio(this,'iryak','1')">
+          <input type="radio" name="iryak" value="1"> Да
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Условие поступления<span class="cn"> | 入学条件</span></div>
+    <div class="field">
+      <div class="radio-group">
+        <label class="radio-chip selected" onclick="selectRadio(this,'uslovie','1')">
+          <input type="radio" name="uslovie" value="1" checked> По общему конкурсу
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn btn-secondary" onclick="goStep(5)">← Назад</button>
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot done"></div><div class="step-dot active"></div><div class="step-dot"></div>
+    </div>
+    <button class="btn btn-primary" onclick="goStep(7)">Далее →</button>
+  </div>
+</div>
+
+<div class="step" id="step-7">
+  <div class="step-label">Шаг 7 из 7 <span class="cn">| 第7步，共7步</span></div>
+  <div class="step-title">Контактные лица<span class="cn"> | 联系人</span></div>
+
+  <div class="card">
+    <div class="card-title">Контактное лицо 1<span class="cn"> | 联系人1</span></div>
+    <div class="field-group">
+      <div class="field">
+        <label>ФИО<span class="cn"> | 姓名</span></label>
+        <input type="text" id="contact1_name" placeholder="Иванова Светлана Петровна">
+      </div>
+      <div class="field">
+        <label>Телефон<span class="cn"> | 电话</span></label>
+        <input type="tel" id="contact1_phone" placeholder="+7 999 765-43-21">
+      </div>
+      <div class="field">
+        <label>Адрес эл. почты<span class="cn"> | 电子邮箱</span></label>
+        <input type="text" id="contact1_adres" placeholder="contact@mail.ru">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Контактное лицо 2 <span style="color:var(--muted);font-weight:400;font-size:12px;">(при необходимости)</span><span class="cn"> | 联系人2（如有需要）</span></div>
+    <div class="field-group">
+      <div class="field">
+        <label>ФИО<span class="cn"> | 姓名</span></label>
+        <input type="text" id="contact2_name">
+      </div>
+      <div class="field">
+        <label>Телефон<span class="cn"> | 电话</span></label>
+        <input type="tel" id="contact2_phone">
+      </div>
+      <div class="field">
+        <label>Адрес эл. почты<span class="cn"> | 电子邮箱</span></label>
+        <input type="text" id="contact2_adres">
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn btn-secondary" onclick="goStep(6)">← Назад</button>
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot active"></div>
+    </div>
+    <button class="btn btn-gold" onclick="generatePDF()">⬇ Сформировать PDF</button>
+  </div>
+</div>
+
+<div id="download-area">
+  <div class="success-icon">✓</div>
+  <h2>Заявление готово!<span class="cn"> | 申请表已完成！</span></h2>
+  <p>Файл скачан автоматически. Проверьте папку Загрузки.</p>
+  <button class="btn btn-primary" onclick="location.reload()">Заполнить новое заявление</button>
+</div>
+
+</main>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner">
+    <div class="spinner-ring"></div>
+    <div style="font-size:15px;font-weight:600;color:#1A1A2E;">Формируем PDF...</div>
+    <div style="font-size:13px;color:#6B7280;margin-top:4px;">Подождите несколько секунд</div>
+  </div>
+</div>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 7;
+
+  
+  document.querySelectorAll('[name="grazhdanstvo"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const v = document.querySelector('[name="grazhdanstvo"]:checked')?.value;
+      document.getElementById('strana-block').style.display = v === '2' ? 'block' : 'none';
+    });
+  });
+
+  function selectRadio(el, name, value) {
+    document.querySelectorAll(`[name="${name}"]`).forEach(r => {
+      r.closest('.radio-chip').classList.remove('selected');
+    });
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+  }
+
+  function goStep(n) {
+    document.getElementById(`step-${currentStep}`).classList.remove('active');
+    currentStep = n;
+    document.getElementById(`step-${n}`).classList.add('active');
+    document.getElementById('progress').style.width = (n / totalSteps * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function getVal(id) {
+    return (document.getElementById(id)?.value || '').trim();
+  }
+
+  function getRadio(name) {
+    return document.querySelector(`[name="${name}"]:checked`)?.value || '';
+  }
+
+  function buildData() {
+    const familia = getVal('familia');
+    const imya = getVal('imya');
+    const otchestvo = getVal('otchestvo');
+    const fio = [familia, imya, otchestvo].filter(Boolean).join(' ');
+
+    const obr_mesto_raw = getVal('obr_mesto_kod') || getRadio('obr_mesto_kod');
+    const obr_tip_raw = getVal('obr_tip_org') || getRadio('obr_tip_org');
+
+    return {
+      fio,
+      familia,
+      imya,
+      otchestvo,
+      birth_day: getVal('birth_day'),
+      birth_month: getVal('birth_month'),
+      birth_year: getVal('birth_year'),
+      pol: getRadio('pol'),
+      grazhdanstvo: getRadio('grazhdanstvo') || '1',
+      strana_grazhdanstva: getVal('strana_grazhdanstva'),
+      uslovie: getRadio('uslovie') || '1',
+      dostizhenie_a: getRadio('dostizhenie_a') || '0',
+      dostizhenie_b: getRadio('dostizhenie_b') || '0',
+      dostizhenie_v: getRadio('dostizhenie_v') || '0',
+      spec_usloviya: getRadio('spec_usloviya') || '0',
+      spec_usloviya_text: getVal('spec_usloviya_text'),
+
+      vid_dok: getRadio('vid_dok') || '5',
+      pasport_seriya_nomer: getVal('pasport_seriya_nomer'),
+      pasport_day: getVal('pasport_day'),
+      pasport_month: getVal('pasport_month'),
+      pasport_year: getVal('pasport_year'),
+      kem_vydan: getVal('kem_vydan'),
+      kod_podrazd: getVal('kod_podrazd'),
+      mesto_rozhd: getVal('mesto_rozhd'),
+
+      adres_strana: getVal('adres_strana') || 'Россия',
+      adres_subject: getVal('adres_subject'),
+      tip_np: document.getElementById('tip_np')?.value || '3',
+      adres_index: getVal('adres_index'),
+      adres_ulitsa: getVal('adres_ulitsa'),
+      fact_strana: getVal('fact_strana') || 'Россия',
+      fact_subject: getVal('fact_subject'),
+      fact_index: getVal('fact_index'),
+      fact_ulitsa: getVal('fact_ulitsa'),
+      telefon: getVal('telefon'),
+      email: getVal('email'),
+      snils: getVal('snils'),
+
+      dok_obr_vid: getRadio('dok_obr_vid') || '1',
+      dok_obr_tip: getRadio('dok_obr_tip') || '6',
+      obr_seriya: getVal('obr_seriya'),
+      obr_nomer: getVal('obr_nomer'),
+      obr_reg_nomer: getVal('obr_reg_nomer'),
+      obr_kod: getVal('obr_kod'),
+      obr_god: getVal('obr_god'),
+      obr_strana: getVal('obr_strana') || 'Россия',
+      obr_day: getVal('obr_day'),
+      obr_month: getVal('obr_month'),
+      obr_year: getVal('obr_year'),
+      obr_tip_org: document.getElementById('obr_tip_org')?.value || '1',
+      obr_mesto_kod: document.getElementById('obr_mesto_kod')?.value || '1',
+      obr_naim_org: getVal('obr_naim_org'),
+
+      inostrannyj_yazyk: getVal('inostrannyj_yazyk'),
+      zoom_login: getVal('zoom_login'),
+      iryak: getRadio('iryak') || '0',
+
+      contact1_name: getVal('contact1_name'),
+      contact1_phone: getVal('contact1_phone'),
+      contact1_adres: getVal('contact1_adres'),
+      contact2_name: getVal('contact2_name'),
+      contact2_phone: getVal('contact2_phone'),
+      contact2_adres: getVal('contact2_adres'),
+    };
+  }
+
+  async function generatePDF() {
+    const data = buildData();
+    document.getElementById('loading').classList.add('show');
+
+    try {
+      const res = await fetch('/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || 'Server error');
+      }
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'заявление_заполненное.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      document.getElementById('loading').classList.remove('show');
+
+      
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      document.getElementById('download-area').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (err) {
+      document.getElementById('loading').classList.remove('show');
+      alert('Ошибка при генерации PDF: ' + err.message);
+    }
+  }
+</script>
+</body>
+</html>
